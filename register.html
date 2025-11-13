@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+    font-family:Arial,sans-serif;
+    margin :0;}
+    nav{
+        background-color:#333;
+        padding:15px 0;
+        text-align:center;}
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 20px;
+            fontsize:18px;
+        }
+        nav a:hover{
+            color:#00bcd4;
+        }
+        h1,p{
+            text-align:center;
+            margin-top:60px;
+        }
+        div{
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="orders.html">Orders</a>
+    <a href="contact.html">Contact</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <div class="container">
+    <h2>User Registration</h2>
+    <form onsubmit="return validateRegister()">
+      <input type="text" id="name" placeholder="Enter Name"><br><br>
+      <input type="email" id="email" placeholder="Enter Email"><br><br>
+      <input type="password" id="pass" placeholder="Enter Password"><br><br>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    function validateRegister() {
+      let n = document.getElementById("name").value;
+      let e = document.getElementById("email").value;
+      let p = document.getElementById("pass").value;
+
+      if (!n || !e || !p) {
+        alert("All fields are required!");
+        return false;
+      }
+      if (p.length < 6) {
+        alert("Password must be at least 6 characters!");
+        return false;
+      }
+      alert("Registration Successful!");
+      return true;
+    }
+  </script>
+</body>
+</html>

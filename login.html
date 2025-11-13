@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+    font-family:Arial,sans-serif;
+    margin :0;}
+    nav{
+        background-color:#333;
+        padding:15px 0;
+        text-align:center;}
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 20px;
+            fontsize:18px;
+        }
+        nav a:hover{
+            color:#00bcd4;
+        }
+        h1,p{
+            text-align:center;
+            margin-top:60px;
+        }
+        div{
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="orders.html">Orders</a>
+    <a href="contact.html">Contact</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <div class="container">
+    <h2>User Login</h2>
+    <form onsubmit="return validateLogin()">
+      <input type="email" id="email" placeholder="Enter Email"><br><br>
+      <input type="password" id="password" placeholder="Enter Password"><br><br>
+      <button type="submit">Login</button><br>
+    </form>
+  </div>
+
+  <script>
+    function validateLogin() {
+      let e = document.getElementById("email").value;
+      let p = document.getElementById("password").value;
+      if (!e || !p) {
+        alert("Email and Password are required!");
+        return false;
+      }
+      alert("Login Successful!");
+      return true;
+    }
+  </script>
+</body>
+</html>
